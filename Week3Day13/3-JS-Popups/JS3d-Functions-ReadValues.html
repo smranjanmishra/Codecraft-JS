@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Reading values dynamically</title>
+    </head>
+    <body>
+        <h2>Read Values and manipulate them</h2>
+        <button onclick="updateBalance();">Update Balance</button>
+        <script>
+            function updateBalance() {
+                var balance, interest, total;
+                document.write("Application to Read values dynamically<br/>");
+                balance = prompt("Read Values", "Enter Balance");
+                interest = prompt("Read Values", "Enter Interest");
+                total = parseFloat(balance)+parseFloat(interest);
+                document.write("<br/>Balance + Interest = " + total);
+            }
+        </script>
+    </body>
+</html>

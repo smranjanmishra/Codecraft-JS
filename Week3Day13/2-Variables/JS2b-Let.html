@@ -1,0 +1,32 @@
+<html>
+    <head>
+        <title>JavaScript Programming</title>
+    </head>
+    <body>
+        <h1>JavaScript</h1>
+        <script>
+            // let local scope
+            let data = 10;
+            // var data2 = 15;
+            {
+                let data = 100.00;
+                var data2 = 15;
+                window.document.write(data); //100.0
+                window.document.write(data2); //15
+                data2 = 20;
+                window.document.write(data2); //20
+            }
+            document.write("<br>");
+            window.document.write(data); //10
+            document.write("<br>");
+            data = "Hello";
+            document.write(data); // Hello
+            document.write("<br>");
+            data = 45.5;
+            document.write(data);
+        </script>
+
+        <!-- data = "Hello";
+        document.write(data); -->
+    </body>
+</html>

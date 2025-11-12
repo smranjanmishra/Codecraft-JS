@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h2>My Bank Account</h2>
+        <p id="balance">Current balance: ₹10000</p>
+        <button onclick="deposit()">Deposit ₹2000</button>
+        <button onclick="withdraw()">Withdraw ₹1500</button>
+
+        <script>
+            let balance = 10000;
+
+            function deposit() {
+                balance+=2000;
+                document.getElementById(
+                    "balance"
+                ).textContent = `Current Balance: ₹${balance}`;
+            }
+
+            function withdraw() {
+            if (balance>=1500) {
+            balance -= 1500;
+            document.getElementById(
+            "balance"
+            ).textContent=`Current Balance: ₹${balance}`;
+            } else {
+             alert("Insufficient funds!");
+            }
+            }
+        </script>
+    </body>
+</html>

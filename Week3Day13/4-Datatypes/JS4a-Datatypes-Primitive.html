@@ -1,0 +1,47 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="device-width, initial-scale=1.0">
+        <title>JS Data Types</title>
+    </head>
+    <body>
+        <title>JS Data Types</title>
+        <script>
+            // Number
+            let balance = 15000.75; // Savings account balance
+            let interestRate = 4.5; // Annual interest rate
+            let emiAmount = 10234; // EMI for loan
+            alert(balance + " " + interestRate + " " + emiAmount);
+
+            // String 
+            let customerName = "Soumya";
+            let accountType = "Savings Account";
+            let bankBranch = "Kormangala Main Branch";
+            alert(customerName + " " + accountType + " " + bankBranch);
+
+            // Boolean
+            let isKycVerified = true;
+            let isAccountActive = true;
+            let isLoanApproved = false;
+            alert(isKycVerified + " " + isAccountActive + " " + isLoanApproved);
+
+            // Undefined
+            let atmPin; // Value not yet set
+            console.log(atmPin); // Output undefined
+
+            // Null
+            let nominee = null; // No nominee assigned yet
+
+            // Symbol
+            const transactionKey = Symbol("TXN_KEY");
+            let transaction = {
+                [transactionKey]:"T987654321",
+            };
+            console.log(transaction[transactionKey]); // Output: T987654321
+
+            // Bigint
+            let largeAmount = 98765432101234567890n; // Big banking transaction ID
+            console.log(typeof largeAmount); // Output: bigint
+        </script>
+    </body>
+</html>

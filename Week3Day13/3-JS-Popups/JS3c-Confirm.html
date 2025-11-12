@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bank Transaction Confirmation</title>
+        <script>
+            function transferFunds() {
+                // Step 1: Ask for confirmation
+                let confirmation = confirm("Are you sure you want to transfer ₹10,000 to Account No: 1234567890?");
+
+                // Step 2: Check user's response
+                if (confirmation) { // if confirmed to transfer the funds
+                    // User clicked OK
+                    alert(
+                        "Transfer successful! ₹10,000 has been sent to Account No: 1234567890"
+                    );
+                } else {
+                    // User clicked Cancel
+                    alert("Transfer Cancelled.")
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <h2>Online Banking Portal</h2>
+        <button onclick="transferFunds();">Transfer ₹10,000</button>
+    </body>
+</html>

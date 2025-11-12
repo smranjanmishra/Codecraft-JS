@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Online Banking Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        #transactions {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Bank Account Dashboard</h2>
+        <p><strong>Account Holder:</strong> <span id="holder"></span></p>
+        <p><strong>Balance:</strong> ₹<span id="balance"></span></p>
+        <input type="number" id="amount" placeholder="Enter amount">
+        <button id="depositBtn">Deposit</button>
+        <button id="withdrawBtn">Withdraw</button>
+        <button id="refreshBtn">Fetch Updated Balance</button>
+        <div id="transactions">
+            <h3>Recent Transactions</h3>
+            <ul id="txnList"></ul>
+        </div>
+    </div>
+
+    <script>
+        class Customer {
+            constructor(name, balance = 0) {
+                this.name = name;
+                this.balance = balance;
+                this.transactions = [];
+            }
+
+            deposit = amount => {
+                if (amount <= 0) return alert("Enter valid amount");
+                this.balance += amount;
+                this.transactions.unshift(`Deposited ₹${amount}`);
+                this.updateUI();
+            }
+
+            withdraw = amount => {
+                if (amount <= 0 || amount > this.balance) return alert("Invalid or insufficient funds");
+                this.balance -= amount;
+                this.transactions.unshift(`Withdrew ₹${amount}`);
+                this.updateUI();
+            }
+
+            updateUI = () => {
+                document.getElementById('holder').textContent = this.name;
+                document.getElementById('balance').textContent = this.balance.toFixed(2);
+                const txnList = document.getElementById('txnList');
+                txnList.innerHTML = this.transactions.slice(0, 5).map(t => `<li>${t}</li>`).join('');
+            }
+
+            fetchUpdatedBalance = async () => {
+                document.getElementById('refreshBtn').textContent = "Fetching...";
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                const delta = Math.floor(Math.random() * 200 - 100);
+                this.balance += delta;
+                this.transactions.unshift(`Server update: ₹${delta >= 0 ? '+' : ''}${delta}`);
+                document.getElementById('refreshBtn').textContent = "Fetch Updated Balance";
+                this.updateUI();
+            }
+        }
+
+        const customer = new Customer("Soumya", 5000);
+        customer.updateUI();
+
+        document.getElementById('depositBtn').addEventListener('click', () => {
+            const amt = Number(document.getElementById('amount').value);
+            customer.deposit(amt);
+        });
+        document.getElementById('withdrawBtn').addEventListener('click', () => {
+            const amt = Number(document.getElementById('amount').value);
+            customer.withdraw(amt);
+        });
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            customer.fetchUpdatedBalance();
+        });
+    </script>
+</body>
+
+</html>

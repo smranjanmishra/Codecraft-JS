@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Bank Transaction Alert Example</title>
+        <script language = "javascript">
+            function showTransactionAlert() {
+                let accountNumber = "SB123456789";
+                let amount = 5000;
+
+                // Display success message
+                alert(
+                    "Transaction Successful!\n\n" + amount + 
+                    " has been credited to Account No.: " + accountNumber
+                );
+            }
+            // showTransactionAlert();
+        </script>
+    </head>
+    <body>
+        <h2>ABC Bank - Online Banking</h2>
+        <!-- Client Event - User action - invokes function by clicking the button-->
+        <button onclick="showTransactionAlert();">Deposit 5000</button>
+        <h2>Transaction completed</h2>
+    </body>
+</html>
